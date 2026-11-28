@@ -73,13 +73,24 @@ export const proyecto: Proyecto = {
   // el titular del hero. NO son el mínimo calculado del inventario y no deben
   // "corregirse" para que cuadren con él:
   //
-  //   · mínimo real de precio total : $250.000.000 (La Culebra 01)
-  //   · mínimo real de $/m²         : $10.990      (Vista Hermosa 01)
+  //   · mínimo real de precio total : $280.000.000 (La Culebra 01)
+  //   · mínimo real de $/m²         : $10.914      (Vista Hermosa 01)
   //
-  // Los dos mínimos reales los sostienen lotes atípicos —el más barato del
-  // proyecto y el más grande, que abarata muchísimo el metro—, así que anunciar
-  // esos números atraería tráfico que no encaja con el resto del inventario.
-  // Las cifras de campaña son deliberadamente más altas y más representativas.
+  // CAMBIO 28-11-2026 (actualización de precios del cliente):
+  // `precioDesdeComercial` YA COINCIDE con el mínimo real del inventario. La
+  // Culebra 01 pasó de $250.000.000 a $280.000.000, así que el titular del hero
+  // dejó de ser una cifra de campaña y es el precio real del lote más barato.
+  //
+  // `precioM2DesdeComercial` SIGUE SIENDO cifra de campaña: el $/m² más bajo real
+  // es $10.914 y el segundo $21.882, los dos sostenidos por lotes atípicos —el
+  // más grande y el más barato—, que abaratan muchísimo el metro. Anunciarlos
+  // atraería tráfico que no encaja con el resto del inventario, así que la cifra
+  // publicada es deliberadamente más alta y más representativa. Como "desde" no
+  // engaña: hay lotes POR DEBAJO de ese valor por m², ninguno por encima que lo
+  // contradiga. Lo que sí hay que vigilar es que nadie multiplique esa cifra por
+  // un área pequeña y espere ese total: el lote más pequeño (3.367 m²) cuesta
+  // $335.000.000, no 3.367 × $45.000. Por eso la calculadora trabaja SIEMPRE con
+  // el precio real de cada lote y nunca con esta cifra.
   //
   // TODO (REVISAR AL MARCAR UN LOTE COMO VENDIDO): si se vende La Culebra 01 o
   // Vista Hermosa 01, estas dos cifras DEJAN DE SER VÁLIDAS —desaparece el lote
@@ -256,7 +267,7 @@ export function formatearCOP(valor: number): string {
   return formateadorCOP.format(valor).replace(/\s/g, "");
 }
 
-/** Miles con separador colombiano, sin símbolo de moneda. Para áreas: "50.954" */
+/** Miles con separador colombiano, sin símbolo de moneda. Para áreas: "51.311" */
 const formateadorNumero = new Intl.NumberFormat("es-CO", {
   maximumFractionDigits: 0,
 });
@@ -267,7 +278,7 @@ export function formatearNumero(valor: number): string {
 
 /**
  * Valor por m². Siempre recibe un número CALCULADO con `precioM2()`, nunca uno
- * escrito a mano, y se redondea al peso: "$10.990/m²".
+ * escrito a mano, y se redondea al peso: "$10.914/m²".
  */
 export function formatearValorM2(valor: number): string {
   return `${formatearCOP(Math.round(valor))}/m²`;

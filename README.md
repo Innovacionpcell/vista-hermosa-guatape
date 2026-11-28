@@ -11,7 +11,7 @@ formulario y WhatsApp**.
 
 > **La unidad comercial es el LOTE, no el metro cuadrado.** El precio total es siempre la
 > cifra principal; el valor por m² va como dato secundario dentro de la ficha de cada lote.
-> Motivo: el $/m² real del inventario va de $10.990 a $106.959 —casi 10× entre el lote más
+> Motivo: el $/m² real del inventario va de $10.914 a $99.832 —más de 9× entre el lote más
 > grande y el más pequeño—, así que como cifra suelta no comunica nada e invita a comparar
 > lotes que no son comparables. Cualquier cambio debe respetar esa regla.
 
